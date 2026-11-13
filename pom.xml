@@ -7,24 +7,26 @@
     <packaging>bundle</packaging>
     <properties>
         <build.version2>2.3.1</build.version2>
+        <neuroml.core.version>1.11.0</neuroml.core.version>
+        <neuroml.injectingplugin.version>1.11.0</neuroml.injectingplugin.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <dependencies>
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.13.1</version>
+            <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.neuroml.model.injectingplugin</groupId>
             <artifactId>org.neuroml.model.injectingplugin</artifactId>
-            <version>1.11.0</version>
+            <version>${neuroml.injectingplugin.version}</version>
         </dependency>
         <dependency>
             <groupId>org.neuroml.core</groupId>
             <artifactId>neuroml2-base-definitions</artifactId>
-            <version>1.11.0</version>
+            <version>${neuroml.core.version}</version>
         </dependency>
 
         <dependency>
@@ -35,7 +37,7 @@
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
-            <version>1.7.22</version>
+            <version>1.7.36</version>
         </dependency>
 
     </dependencies>
@@ -60,15 +62,16 @@
                 <configuration>
                     <source>8</source>
                     <top>
-                            &lt;br /&gt;&emsp;Learn more about NeuroML at &lt;a href=&quot;http://neuroml.org&quot; target=&quot;_blank&quot;&gt;NeuroML.org&lt;/a&gt;
+                            &lt;br /&gt;&#8195;Learn more about NeuroML at &lt;a href=&quot;http://neuroml.org&quot; target=&quot;_blank&quot;&gt;NeuroML.org&lt;/a&gt;
                             &lt;br /&gt;
                             &lt;br /&gt;
                     </top>
-                    <bottom>Copyright NeuroML Contributors 2024</bottom>
+                    <bottom>Copyright NeuroML Contributors 2026</bottom>
                 </configuration>
             </plugin>
             <plugin>
                 <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.6.0</version>
                 <configuration>
                     <descriptorRefs>
                         <descriptorRef>jar-with-dependencies</descriptorRef>
@@ -78,6 +81,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.1</version>
                 <configuration>
                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                     <includeScope>runtime</includeScope>
@@ -105,7 +109,7 @@
                         </goals>
                         <configuration>
                             <resourceBundles>
-                                <resourcebundle>org.neuroml.core:neuroml2-base-definitions:1.11.0</resourcebundle>
+                                <resourcebundle>org.neuroml.core:neuroml2-base-definitions:${neuroml.core.version}</resourcebundle>
                             </resourceBundles>
                         </configuration>
                     </execution>
@@ -136,6 +140,11 @@
             </plugin>
 
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.22.2</version>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
                 <version>5.1.2</version>
@@ -156,7 +165,7 @@
                 <inherited>true</inherited>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.0</version>
+                <version>3.11.0</version>
                 <configuration>
                     <source>1.8</source>
                     <target>1.8</target>
@@ -198,7 +207,7 @@
                                 <plugin>
                                     <groupId>org.neuroml.model.injectingplugin</groupId>
                                     <artifactId>org.neuroml.model.injectingplugin</artifactId>
-                                    <version>1.11.0</version>
+                                    <version>${neuroml.injectingplugin.version}</version>
                                 </plugin>
                             </plugins>
                         </configuration>
